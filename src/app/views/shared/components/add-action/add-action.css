@@ -1,0 +1,347 @@
+/* Container full width */
+.w-100 {
+  width: 100%;
+}
+
+/* Section spacing */
+.mb-3 {
+  margin-bottom: 1.2rem;
+}
+
+/* Radio group spacing */
+.mat-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 6px;
+}
+
+.mat-radio-button {
+  font-size: 14px;
+}
+textarea.mat-mdc-input-element {
+  resize: vertical;
+  overflow: auto !important;
+}
+/* Material form field full width */
+.mat-form-field.w-100 {
+  width: 100%;
+}
+
+/* Make labels uppercase & bold */
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Fix textarea height */
+textarea[matInput] {
+  /* min-height: 90px; */
+  resize: vertical;
+}
+
+/* File input look consistent */
+input[type=file] {
+  padding: 8px 12px;
+  font-size: 14px;
+  background: #f8f8f8;
+  border-radius: 4px;
+}
+
+/* Optional: Improve mat-select & input visual spacing */
+.mat-mdc-form-field {
+  margin-top: 4px;
+}
+
+/* Increase datepicker icon clickable space */
+.mat-datepicker-toggle {
+  margin-right: 5px;
+}
+
+/* Error message styling */
+mat-error {
+  font-size: 12px;
+  margin-top: -5px;
+}
+
+/* Optional: Add slight shadow for form */
+.form-section {
+  padding: 16px;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+.grid-2-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.action-row {
+  display: flex;
+  flex-wrap: wrap;       /* for responsive wrapping on small screens */
+  gap: 1rem;             /* space between fields */
+}
+
+.action-row .flex-item {
+  flex: 1 1 0;           /* grow/shrink, equal width */
+  min-width: 200px;      /* optional — ensures sensible minimum width */
+}
+.text-center {
+  text-align: center;  
+}
+.title-text {
+   font-size: 18px;
+   font-weight: bold; 
+}
+.text-uppercase{
+    text-transform: uppercase;
+}
+/* Make mat-tab-body height auto and remove scrolling */
+.mat-tab-body {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* Optional: remove padding/margin if you want full-width content */
+.mat-tab-body-content {
+  overflow: visible !important;
+  height: auto !important;
+}
+.mat-mdc-form-field-icon-suffix {
+    align-self: center;
+    line-height: 0;
+    pointer-events: auto;
+    position: absolute;
+    z-index: 1;
+    top: 2px;
+    right: 0;
+}
+
+/* Force full width header */
+::ng-deep mat-expansion-panel-header {
+  display: flex;
+  width: 100%;
+}
+
+/* 10% width */
+::ng-deep .panel-title-10 {
+  flex: 0 0 5%;
+  max-width: 5%;
+  display: flex;
+  align-items: center;
+}
+
+/* 90% width */
+::ng-deep .panel-desc-90 {
+  flex: 0 0 95%;
+  max-width: 95%;
+  display: flex;
+  align-items: center;
+  white-space: normal;
+}
+/* Remove scroll from tab body */
+/* .mat-mdc-tab-body,
+.mat-mdc-tab-body-active {
+  overflow: hidden !important;
+} */
+
+/* Remove internal content scrolling */
+/* .mat-mdc-tab-body-content {
+  overflow: hidden !important;
+  height: auto !important;
+} */
+/* .mat-mdc-dialog-content {
+  overflow: hidden !important;
+  max-height: none !important;
+} */
+ /* .mat-mdc-tab-body-content {
+  overflow: visible !important;
+} */
+/* .mat-mdc-tab-body-active,
+.mat-mdc-tab-body-content,
+.mat-mdc-dialog-content {
+  overflow: hidden !important;
+} */
+ .mat-mdc-tab-body-active {
+  overflow-y: hidden !important;
+}
+
+.mat-mdc-tab-body-content {
+  overflow: hidden !important;
+}
+.mat-mdc-tab-body.mat-mdc-tab-body-active {
+  overflow-y: hidden !important;
+}
+.mat-mdc-tab-body-content {
+  overflow: hidden !important;
+}
+.add-action-dialog .mat-mdc-tab-body.mat-mdc-tab-body-active {
+  overflow-y: hidden !important;
+}
+
+.add-action-dialog .mat-mdc-tab-body-content {
+  overflow: hidden !important;
+}
+:host ::ng-deep .mat-mdc-tab-labels {
+  justify-content: flex-start;   /* prevent full-width stretch */
+}
+:host ::ng-deep .mat-mdc-tab {
+  min-width: 90px !important;    /* 👈 reduce tab width */
+  padding: 0 12px !important;    /* 👈 horizontal spacing */
+  height: 36px !important;       /* 👈 tab height */
+}
+:host ::ng-deep .mat-mdc-tab-label-content {
+  font-size: 12px;               /* 👈 smaller text */
+  font-weight: 600;
+}
+::ng-deep .mat-mdc-tab-body,
+::ng-deep .mat-mdc-tab-body-content {
+  overflow: visible !important;
+  height: auto !important;
+}
+.pcp-visit-container {
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.pcp-visit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+}
+
+.pcp-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.pcp-visit-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.pcp-date {
+  width: 220px;
+}
+
+.pcp-message {
+  flex: 1;
+  min-width: 260px;
+}
+
+.pcp-save-btn {
+  height: 56px; /* matches mat-form-field height */
+  margin-top: 6px;
+}
+.pcp-success-msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  color: #2e7d32;              /* Material success green */
+  background-color: #e8f5e9;  /* Light success background */
+  padding: 2px 8px;
+  border-radius: 12px;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pcp-success-icon {
+  font-size: 16px;
+}
+.pcp-history-row {
+  /* padding: 12px; */
+  margin-top: 12px;
+  background: #fafafa;
+  border-radius: 6px;
+}
+
+.pcp-history-title {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.pcp-history-table {
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 260px; 
+}
+
+.mat-header-cell {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.mat-cell {
+  font-size: 13px;
+}
+
+.pcp-no-data {
+  padding: 12px;
+  text-align: center;
+  color: #757575;
+  font-size: 13px;
+}
+
+.comparison-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.comparison-card {
+  padding: 12px;
+}
+
+.table-title {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.comparison-table th {
+  background: #f1f5f9;
+  padding: 8px;
+  border-bottom: 2px solid #cbd5e1;
+  text-align: left;
+}
+
+.comparison-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.comparison-table tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+.comparison-table tbody tr:hover {
+  background-color: #eef2ff;
+}
+
+.gap-cell {
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .comparison-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+

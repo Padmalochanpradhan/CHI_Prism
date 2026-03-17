@@ -1,0 +1,110 @@
+<div class="pagecontent">
+    <mat-card class="filter-card">
+        <mat-card-content>
+            <form [formGroup]="starPerformanceFormGroup" class="filter-row" (ngSubmit)="applyFilter()">
+
+                <!-- Year -->
+                <!-- <mat-form-field appearance="outline">
+                    <mat-label>YEAR</mat-label>
+                    <mat-select formControlName="year">
+                        @for (y of years; track y) {
+                        <mat-option [value]="y">{{ y }}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field> -->
+                <!-- PLAN -->
+                <mat-form-field appearance="outline">
+                    <mat-label>PLAN</mat-label>
+                    <mat-select formControlName="plan">
+                        @for (p of plans; track p.name) {
+                        <mat-option [value]="p.name" class="txupper">
+                            {{ p.name }}
+                        </mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+                <!-- TINS -->
+                <mat-form-field appearance="outline" class="tin-field">
+                    <mat-label>TINS</mat-label>
+                    <mat-select formControlName="tins" multiple>
+                        @for (tin of availableTins; track tin) {
+                        <mat-option [value]="tin.VENDOR_NUM" class="txupper"> {{tin.LAST_NAME}} ({{tin.VENDOR_NUM}})</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+
+                <button mat-raised-button color="primary"  >
+                    <mat-icon>search</mat-icon>
+                    SEARCH
+                </button>
+            </form>
+        </mat-card-content>
+    </mat-card>
+
+
+    <mat-card class="table-card" style="flex-direction: column !important;">
+        <mat-card-content>
+
+            <div class="table-loader" *ngIf="isLoading">
+                <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+            </div>
+
+            <div class="table-wrapper" [hidden]="isLoading"  >
+
+                @if (starReportList.length > 0) {
+                <table class="star-table">
+
+                    <thead>
+                        <tr class="header-row">
+                            <th rowspan="2">MEASURE</th>
+                            @for (tin of selectedTins; track tin) {
+                            <th colspan="3"  >
+                                {{ getProviderGroupByTin(tin) }} ({{ tin }})
+                            </th>
+                            }
+                        </tr>
+
+                        <tr class="sub-header-row">
+                            @for (tin of selectedTins; track tin) {
+                             <!-- <th>{{ starPerformanceFormGroup.get('year')?.value }}</th> -->
+                            <th colspan="2"  >{{ currentYear }}</th>
+                            <th>PRISM</th>
+                            }
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @for (report of starReportList; track $index) {
+                        <tr [style.background-color]="report.BG_COLOR">
+                            <td style="text-align: left;">
+                                 {{ report.MEASURE_CODE }} {{ report.Metric }} 
+                            </td>
+
+                            @for (tin of selectedTins; track tin) {
+                            
+                            <!-- SELECTED YEAR -->
+                            <!-- <td>{{ report[tin] }}</td> -->
+
+                            <td colspan="2"  >
+                                {{ report[tin + '_1'] ?? '-' }}
+                            </td>
+                            <td  >
+                                {{ report[tin + '_2'] ?? '-' }}
+                            </td>
+                            }
+                        </tr>
+                        }
+                    </tbody>
+
+                </table>
+                } @else {
+                <div class="no-data">
+                    No records found
+                </div>
+                }
+
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+</div>

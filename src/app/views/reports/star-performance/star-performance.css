@@ -1,0 +1,95 @@
+/* FILTER */
+.filter-card {
+  margin-bottom: 16px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 16px; 
+  flex-wrap: wrap; 
+  justify-content: center;
+}
+
+.tin-field {
+  min-width: 280px;
+}
+
+.search-btn {
+  height: 56px;
+}
+
+/* TABLE */
+.table-card {
+  margin-top: 12px;
+}
+
+.table-wrapper {
+   display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.star-table {
+  width: 80%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 0 auto;            /* centers table */
+  text-align: center; 
+}
+
+.star-table th,
+.star-table td {
+  border: 1px solid #e0e0e0;
+  padding: 10px;
+  text-align: center;
+}
+
+.header-row th {  
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.sub-header-row th {
+  background: #e3f2fd;
+  font-weight: bold;
+} 
+/* Sticky column */
+.sticky-col {
+  position: sticky;
+  left: 0;
+  background: #fafafa;
+  z-index: 3;
+  text-align: left; 
+}
+
+/* Measure cell */
+.measure-cell {
+  text-align: left;
+}
+
+.metric-text {
+  font-size: 12px;
+  color: #666;
+} 
+ 
+.prism {
+  background: #f1f8e9;
+}
+
+/* Zebra rows */
+tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+/* Loader */
+.table-loader {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.no-data {
+  text-align: center;
+  padding: 32px;
+  color: #777;
+}

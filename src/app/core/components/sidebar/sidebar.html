@@ -1,0 +1,53 @@
+<!-- sidebar.component.html -->
+<div class="sidenav-header d-flex justify-content-between align-items-center" >
+  <img src="assets/images/left-logo.svg" class="logo" />
+</div>
+
+<mat-nav-list>
+
+  <a mat-list-item routerLink="/dashboard">
+    <mat-icon>dashboard</mat-icon>
+    DASHBOARD
+  </a>
+
+  @if (userRole == 7 || userRole == 20) {
+    <mat-expansion-panel class="mt-50">
+      <mat-expansion-panel-header>
+        <mat-panel-title>MANAGE</mat-panel-title>
+      </mat-expansion-panel-header>
+      <a mat-list-item routerLink="/users">USERS</a>
+      <a mat-list-item routerLink="/plans">PLANS</a> 
+      <a mat-list-item routerLink="/usercreation-request">NEW USER ACCOUNT REQUEST</a> 
+      <a mat-list-item routerLink="/page-access">ROLEWISE PAGE ACCESS</a> 
+    </mat-expansion-panel>    
+    
+  }
+
+  @if (userRole == 7) {
+    <mat-expansion-panel class="mt-50">
+      <mat-expansion-panel-header>
+        <mat-panel-title>PROCESS FILE</mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <a mat-list-item  routerLink="/process-member-file">PROCESS MEMBER FILE</a>
+      <a mat-list-item  routerLink="/process-riskgaps-file">PROCESS RISK GAPS FILE</a>
+      <a mat-list-item  routerLink="/process-qualitygaps-file">PROCESS QUALITY GAPS FILE</a>
+      <a mat-list-item  routerLink="/process-pcr-file">PROCESS PCR DATA FILE</a>
+      <a mat-list-item  routerLink="/filelogreport">PROCESS FILE LOG REPORT</a>
+    </mat-expansion-panel> 
+  }
+  <mat-expansion-panel class="mt-50">
+      <mat-expansion-panel-header>
+        <mat-panel-title>REPORTS</mat-panel-title>
+      </mat-expansion-panel-header>
+          <a mat-list-item routerLink="/riskgapsreport" >GAPS REPORT</a>
+      @if (userRole == 7 || userRole == 20) {        
+          <a mat-list-item routerLink="/starperformance">STAR PERFORMANCE</a>          
+          <a mat-list-item routerLink="/logreport">ACTION LOG REPORT</a>
+          <a mat-list-item routerLink="/systemlogreport">SYSTEM LOG REPORT</a>
+          <a mat-list-item routerLink="/appointment-list">APPOINTMENTS REPORT</a>
+          <a mat-list-item routerLink="/risk-profile">MEMBER RISK REPORT</a>   
+      }
+  </mat-expansion-panel>
+
+</mat-nav-list>

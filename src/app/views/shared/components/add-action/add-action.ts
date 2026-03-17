@@ -7,7 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatDatepickerModule } from '@angular/material/datepicker'; 
-import { ChangeDetectorRef, Inject, signal, ViewChild ,ElementRef } from '@angular/core'; 
+import { ChangeDetectorRef, Inject, signal, ViewChild ,ElementRef, OnInit, AfterViewInit } from '@angular/core'; 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { provideNativeDateAdapter } from '@angular/material/core';
@@ -67,7 +67,7 @@ import { MatSort, MatSortModule } from '@angular/material/sort';
   templateUrl: './add-action.html',
   styleUrl: './add-action.css',
 })
-export class AddAction {
+export class AddAction implements OnInit , AfterViewInit {
   addActionFormGroup!: FormGroup;
   pcpVisitFormGroup!: FormGroup;
   measureForm!: FormGroup;
@@ -225,8 +225,7 @@ export class AddAction {
       this.addActionFormGroup.patchValue({
         medicaid_id: this.medicaid_id
       });
-      this.getMemberTaskList(this.medicaid_id);
-      this.getMemberGapsList(this.medicaid_id);
+      
     }
 
     //alert(this.medicaid_id);
@@ -238,6 +237,10 @@ export class AddAction {
     this.userId = user.ID;
     //console.log(this.riskTabarray);
     //this.role_id = user.role_id;
+    if (this.medicaid_id) {
+      await this.getMemberTaskList(this.medicaid_id);
+      await this.getMemberGapsList(this.medicaid_id);
+    }    
     const payload = { medicaid_id: this.medicaid_id };
     const result = await this.apiService.addActionMaster<any>(payload);
 
@@ -765,8 +768,7 @@ resetActionFields() {
         medicaid_id,
         Type: qualityGap.Type,
         Gap_Code: qualityGap.SUB_MEASURE,
-        Observation_Date: this.datePipe.transform(qualityGap.Observation_Date, 'yyyy-MM-dd'),
-        //Observation_Date: this.formatDateOnly(qualityGap.Observation_Date),
+        Observation_Date: this.datePipe.transform(qualityGap.Observation_Date, 'yyyy-MM-dd'),         
         Observation_Year: new Date(qualityGap.Observation_Date).getFullYear(),
         Observation_Code: qualityGap.Observation_Code,
         CPT_Code_Modifier: qualityGap.CPT_Code_Modifier,
@@ -928,9 +930,7 @@ resetActionFields() {
 
   }
 
-  toggleRiskGaps() {
-
-  }
+  
 
   trackByIndex(index: number) {
     return index;
@@ -1255,24 +1255,34 @@ resetActionFields() {
     return this.apiService.insert(logpayload);
   }
 
-  private formatDateOnly(date: Date | string | null | undefined): string {
-    if (!date) return '';
+  formatYMD(date:Date) {
     const d = new Date(date);
-    if (isNaN(d.getTime())) return '';
     const year = d.getFullYear();
     const month = String(d.getMonth() + 1).padStart(2, '0');
     const day = String(d.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
+    return `${month}/${day}/${year}`;
   }
+
+  // formatDateToMDY(dateStr: string): string {
+  //   if (!dateStr) return '';
+
+  //   const formattedDate = dateStr.split('T')[0];
+  //   const date = new Date(formattedDate);
+  //   const month = String(date.getMonth() + 1).padStart(2, '0');
+  //   const day = String(date.getDate()).padStart(2, '0');
+  //   const year = date.getFullYear();
+  //   return `${month}/${day}/${year}`; // m/d/Y format
+  // }
 
   formatDateToMDY(dateStr: string): string {
     if (!dateStr) return '';
-    const date = new Date(dateStr);
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    const year = date.getFullYear();
-    return `${month}/${day}/${year}`; // m/d/Y format
+
+    const datePart = dateStr.includes('T') ? dateStr.split('T')[0] : dateStr;
+    const [year, month, day] = datePart.split('-');
+    return `${month}/${day}/${year}`;
   }
+
+
   formatDateToYMD(dateStr: string): string {
     if (!dateStr) return '';
     const date = new Date(dateStr);

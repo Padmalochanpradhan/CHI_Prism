@@ -1,8 +1,10 @@
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   ElementRef,
+  OnInit,
   ViewChild
 } from '@angular/core';
 import {
@@ -53,7 +55,7 @@ import { MemberFileRequest } from '../../../models/requests/memberFileRequest';
   templateUrl: './member-file.html',
   styleUrl: './member-file.css',
 })
-export class MemberFile {
+export class MemberFile implements OnInit, AfterViewInit {
 
   /* ---------- FORM & FILE ---------------------------- */
   processMembersFormGroup!: FormGroup;
@@ -195,8 +197,10 @@ async membersFileSubmit(): Promise<void> {
     this.resetFile();
 
   } catch (error) {
+    this.isUpload = false;
     console.error('Error reading or uploading CSV:', error);
     alert('Error processing member file. Please check your CSV format.');
+    
   } finally {
     this.isUpload = false;
     console.log('finally');
